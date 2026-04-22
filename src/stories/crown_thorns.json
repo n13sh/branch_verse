@@ -1,0 +1,51 @@
+{
+    "storyId": "crown_thorns",
+    "title": "A Crown of Thorns",
+    "genre": "fantasy",
+    "description": "Dark political fantasy where betrayal is the only currency.",
+    "difficulty": 3,
+    "estimatedTime": "20 min",
+    "attributesConfig": [
+        {
+            "id": "influence",
+            "label": "Influence",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 10,
+            "color": "bg-purple-600"
+        }
+    ],
+    "startNode": "start",
+    "nodes": [
+        {
+            "id": "start",
+            "text": "The King is dead. The court is a pit of vipers, and you, the bastard child, have been summoned to the capital.",
+            "imagePrompt": "Dark fantasy throne room, empty iron throne, shadows",
+            "choices": [
+                {
+                    "text": "Claim your birthright",
+                    "next": "claim"
+                },
+                {
+                    "text": "Spy on the advisor",
+                    "next": "spy"
+                }
+            ]
+        },
+        {
+            "id": "claim",
+            "text": "You step forward. The guards draw their swords.",
+            "imagePrompt": "Character standing before throne surrounded by guards",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        },
+        {
+            "id": "spy",
+            "text": "You hear whispers of a plot to burn the city.",
+            "imagePrompt": "Character hiding behind tapestry listening to conspirators",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        }
+    ]
+}

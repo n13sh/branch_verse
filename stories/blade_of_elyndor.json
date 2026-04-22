@@ -1,0 +1,81 @@
+{
+  "storyId": "blade_of_elyndor",
+  "title": "Blade of Elyndor",
+  "description": "A dying kingdom needs a hero. The ancient dragon awakens, and only the legendary Blade of Elyndor can stop it.",
+  "genre": "fantasy",
+  "coverImage": "https://images.unsplash.com/photo-1519681393784-d120267933ba",
+  "difficulty": 2,
+  "estimatedTime": "30 min",
+  "startNode": "start",
+  "attributesConfig": [
+    {
+      "id": "hp",
+      "label": "Health",
+      "type": "bar",
+      "min": 0,
+      "max": 100,
+      "defaultValue": 100,
+      "color": "bg-red-500"
+    },
+    {
+      "id": "mana",
+      "label": "Mana",
+      "type": "bar",
+      "min": 0,
+      "max": 100,
+      "defaultValue": 50,
+      "color": "bg-blue-500"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "text": "Flames rise from the northern mountains. The dragon Vorthrax has awakened. The king kneels before you.",
+      "imagePrompt": "Epic fantasy castle overlooking mountains with dragon flying in sky",
+      "choices": [
+        {
+          "text": "Accept quest and travel to mountains",
+          "next": "mountain_path"
+        },
+        {
+          "text": "Seek the Blade of Elyndor first",
+          "next": "sword_quest"
+        }
+      ]
+    },
+    {
+      "id": "mountain_path",
+      "text": "The dragon ambushes you mid-climb.",
+      "choices": [
+        {
+          "text": "Fight with basic sword",
+          "next": "bad_end",
+          "effects": { "hp": -100 }
+        }
+      ]
+    },
+    {
+      "id": "sword_quest",
+      "text": "You solve ancient ruins puzzle and retrieve the glowing Blade of Elyndor.",
+      "choices": [
+        {
+          "text": "Face the dragon",
+          "next": "good_end",
+          "effects": { "mana": -30 }
+        }
+      ]
+    },
+    {
+      "id": "good_end",
+      "text": "With one radiant strike, the dragon falls. The kingdom is saved. Songs will be sung of you forever.",
+      "isEnding": true,
+      "endingType": "Good"
+    },
+    {
+      "id": "bad_end",
+      "text": "Your blade shatters. The dragon's fire consumes everything.",
+      "isEnding": true,
+      "endingType": "Bad"
+    }
+  ]
+}

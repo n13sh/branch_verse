@@ -1,0 +1,67 @@
+{
+    "storyId": "chimera",
+    "title": "Project: Chimera",
+    "description": "You wake up in a vat. Tubes in your arms. Claws where your hands should be. They made you a monster. Now show them what monsters do.",
+    "genre": "horror",
+    "difficulty": 4,
+    "estimatedTime": "20 min",
+    "attributesConfig": [
+        {
+            "id": "hunger",
+            "label": "Hunger",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-800"
+        },
+        {
+            "id": "humanity",
+            "label": "Humanity Remaining",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 50,
+            "color": "bg-blue-300"
+        }
+    ],
+    "startNode": "break_glass",
+    "nodes": [
+        {
+            "id": "break_glass",
+            "text": "The glass shatters. Alarms scream. A scientist in a hazmat suit drops his clipboard and runs. Your stomach roars louder than the siren.",
+            "imagePrompt": "Shattered glass tank in laboratory, monster pov hands with claws, red alarm lights, scientist fleeing",
+            "choices": [
+                {
+                    "text": "Eat the scientist",
+                    "next": "eat_scientist",
+                    "effects": {
+                        "hunger": -50,
+                        "humanity": -20
+                    }
+                },
+                {
+                    "text": "Spare him",
+                    "next": "spare_him",
+                    "effects": {
+                        "humanity": 10,
+                        "hunger": 10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "eat_scientist",
+            "text": "Delicious. You feel your strength returning. But the memory of his family flashes in your mind for a second.",
+            "imagePrompt": "Dark laboratory corridor, horror gore implied, shadow on wall of monster eating",
+            "isEnding": true,
+            "endingType": "bad",
+            "choices": [
+                {
+                    "text": "The hunger grows...",
+                    "next": "start"
+                }
+            ]
+        }
+    ]
+}

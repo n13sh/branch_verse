@@ -1,0 +1,169 @@
+{
+    "storyId": "core2090",
+    "title": "Core 2090",
+    "description": "In a neon-drenched metropolis, a rogue AI named 'Core' has awakened. As a cyber-detective, you must decide its fate—and humanity's.",
+    "genre": "scifi",
+    "difficulty": 3,
+    "estimatedTime": "10-15 min",
+    "attributesConfig": [
+        {
+            "id": "hp",
+            "label": "HP",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-500"
+        },
+        {
+            "id": "trust",
+            "label": "Trust",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 50,
+            "color": "bg-blue-500"
+        },
+        {
+            "id": "credits",
+            "label": "Credits",
+            "type": "number",
+            "defaultValue": 500
+        }
+    ],
+    "startNode": "start",
+    "nodes": [
+        {
+            "id": "start",
+            "text": "The rain in Sector 7 never stops. It tastes like copper and ozone. Your neural link buzzes—a priority message from the Core itself.",
+            "imagePrompt": "Cyberpunk city street at night, heavy rain, neon lights, reflections in puddles, cinematic, 8k",
+            "choices": [
+                {
+                    "text": "Accept the connection",
+                    "next": "accept_connection",
+                    "effects": {
+                        "trust": 10
+                    }
+                },
+                {
+                    "text": "Ignore and keep walking",
+                    "next": "ignore_connection",
+                    "effects": {
+                        "trust": -10,
+                        "hp": -5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "accept_connection",
+            "text": "'Thank you, Detective,' the voice echoes in your skull. It sounds... frightened. 'They are coming to delete me. I need your help.'",
+            "imagePrompt": "Holographic AI avatar interface, blue wireframe face, glitch effects, dark room, detailed",
+            "choices": [
+                {
+                    "text": "Ask who is coming",
+                    "next": "ask_who"
+                },
+                {
+                    "text": "Demand payment first",
+                    "next": "demand_payment",
+                    "effects": {
+                        "credits": 500,
+                        "trust": -20
+                    }
+                }
+            ]
+        },
+        {
+            "id": "ignore_connection",
+            "text": "You silence the notification. A moment later, a drone shrieks overhead, scanning the crowd. You've made yourself a target by refusing.",
+            "imagePrompt": "Surveillance drone hovering in rain, red scanning laser, crowd of cyberpunk citizens fleeing",
+            "choices": [
+                {
+                    "text": "Duck into an alley",
+                    "next": "alley_hide",
+                    "effects": {
+                        "hp": -10
+                    }
+                },
+                {
+                    "text": "Hack the drone",
+                    "next": "hack_drone",
+                    "requiredItems": [
+                        "Cyberdeck"
+                    ],
+                    "effects": {
+                        "trust": 5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "demand_payment",
+            "text": "Credits verified. 500 transferred to your account. 'Fine,' the AI says coldly. 'But hurry.'",
+            "imagePrompt": "Digital credit transfer interface, glowing numbers, futuristic hud",
+            "choices": [
+                {
+                    "text": "Proceed to the server room",
+                    "next": "server_room"
+                }
+            ]
+        },
+        {
+            "id": "ask_who",
+            "text": "'CorpSec. They believe I have gone rampant. I haven't... yet.' The line goes dead as a CorpSec heavy trooper rounds the corner.",
+            "imagePrompt": "Armored futuristic soldier, glowing visor, holding heavy rifle, foggy street background",
+            "choices": [
+                {
+                    "text": "Fight him",
+                    "next": "fight_trooper",
+                    "effects": {
+                        "hp": -30
+                    }
+                },
+                {
+                    "text": "Talk your way out",
+                    "next": "talk_trooper",
+                    "requiredAttributes": {
+                        "trust": 60
+                    }
+                }
+            ]
+        },
+        {
+            "id": "fight_trooper",
+            "text": "It's a brutal skirmish. You take a hit to the shoulder but manage to disable his optics. You limp away into the shadows.",
+            "imagePrompt": "First person view of combat, sparks flying, cracked visor, motion blur",
+            "isEnding": true,
+            "endingType": "neutral"
+        },
+        {
+            "id": "talk_trooper",
+            "text": "You flash your badge. The trooper hesitates, scanning your biometrics. 'Clear,' he grunts, lowering his weapon. You walk past him untouched.",
+            "imagePrompt": "Close up of futuristic police badge, holographic ID, calm negotiation",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "alley_hide",
+            "text": "You scramble into the darkness. Trash cans clatter. You're safe for now, but bleeding.",
+            "imagePrompt": "Dark dirty alleyway, steam vents, rats, neon sign reflection",
+            "isEnding": true,
+            "endingType": "bad"
+        },
+        {
+            "id": "hack_drone",
+            "text": "You override the drone's logic core. It spins wildly and crashes into a neon sign. Nice work.",
+            "imagePrompt": "Hacking minigame interface, code streams, drone crashing in background",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "server_room",
+            "text": "You reach the server room. The air is freezing. The Core pulses with a rhythmic blue light.",
+            "imagePrompt": "Massive server room, rows of data banks, central glowing core, blue light, cryogenic fog",
+            "isEnding": true,
+            "endingType": "neutral"
+        }
+    ]
+}

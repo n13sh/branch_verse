@@ -1,0 +1,159 @@
+{
+    "storyId": "throne_of_ashes",
+    "title": "Throne of Ashes",
+    "description": "The Dragon King is dead. The realm fractures. As the last spellblade, you must choose: save the innocent or seize ultimate power.",
+    "genre": "fantasy",
+    "difficulty": 5,
+    "estimatedTime": "30 min",
+    "attributesConfig": [
+        {
+            "id": "hp",
+            "label": "HP",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-600"
+        },
+        {
+            "id": "mana",
+            "label": "Mana",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-blue-600"
+        },
+        {
+            "id": "gold",
+            "label": "Gold",
+            "type": "number",
+            "defaultValue": 50
+        }
+    ],
+    "startNode": "tavern_start",
+    "nodes": [
+        {
+            "id": "tavern_start",
+            "text": "The Golden Flagon tavern is rowdy. A hooded stranger slides a map across your table. 'The Tomb of Aethelgard,' he whispers. 'The crown lies there.'",
+            "imagePrompt": "Fantasy tavern interior, candlelight, hooded stranger, wooden table, medieval atmosphere",
+            "choices": [
+                {
+                    "text": "Accept the quest",
+                    "next": "accept_quest",
+                    "effects": {
+                        "gold": 10
+                    }
+                },
+                {
+                    "text": "Demand more gold",
+                    "next": "demand_gold",
+                    "effects": {
+                        "gold": 50,
+                        "mana": -10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "accept_quest",
+            "text": "You take the map. The stranger vanishes in a puff of smoke. The map glows with faint runes.",
+            "imagePrompt": "Glowing magical map on table, runes, fantasy art style",
+            "choices": [
+                {
+                    "text": "Travel to the Forest",
+                    "next": "forest_entry"
+                }
+            ]
+        },
+        {
+            "id": "demand_gold",
+            "text": "The stranger growls but tosses a heavy pouch. 'Greed will be your undoing, spellblade.' He leaves.",
+            "imagePrompt": "Gold coins spilling on table, angry hooded figure leaving",
+            "choices": [
+                {
+                    "text": "Travel to the Forest",
+                    "next": "forest_entry"
+                }
+            ]
+        },
+        {
+            "id": "forest_entry",
+            "text": "The Whispering Woods are dense. You hear a goblin ambush ahead.",
+            "imagePrompt": "Dark fantasy forest, glowing moss, goblin silhouettes in fog",
+            "choices": [
+                {
+                    "text": "Cast Fireball",
+                    "next": "cast_fireball",
+                    "effects": {
+                        "mana": -30
+                    }
+                },
+                {
+                    "text": "Sneak around",
+                    "next": "sneak_around",
+                    "effects": {
+                        "hp": -10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "cast_fireball",
+            "text": "BOOM! The goblins are ash. You feel the drain on your essence, but the path is clear.",
+            "imagePrompt": "Explosion of magical fire in forest, burning trees, dynamic action",
+            "choices": [
+                {
+                    "text": "Enter the Tomb",
+                    "next": "enter_tomb"
+                }
+            ]
+        },
+        {
+            "id": "sneak_around",
+            "text": "You step on a twig. A goblin arrow grazes your shoulder. You sprint to the tomb entrance.",
+            "imagePrompt": "First person view running through forest, arrow flying past, blur",
+            "choices": [
+                {
+                    "text": "Enter the Tomb",
+                    "next": "enter_tomb"
+                }
+            ]
+        },
+        {
+            "id": "enter_tomb",
+            "text": "The tomb is silent. The Crown of Ashes sits on a pedestal. It whispers promises of godhood.",
+            "imagePrompt": "Ancient stone tomb, glowing crown on pedestal, skeletons on floor",
+            "choices": [
+                {
+                    "text": "Destroy the Crown",
+                    "next": "destroy_crown",
+                    "effects": {
+                        "hp": -50
+                    }
+                },
+                {
+                    "text": "Wear the Crown",
+                    "next": "wear_crown",
+                    "effects": {
+                        "mana": 100
+                    }
+                }
+            ]
+        },
+        {
+            "id": "destroy_crown",
+            "text": "You strike the crown with your blade. It shatters, releasing a shockwave that knocks you back. The curse is broken. You are a hero.",
+            "imagePrompt": "Shattered magical crown, light beams, hero standing triumphant",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "wear_crown",
+            "text": "The power flows into you. You are no longer mortal. You are the Dragon King reborn. The world shall burn.",
+            "imagePrompt": "Character wearing glowing crown, eyes glowing red, shadow dragon wings forming",
+            "isEnding": true,
+            "endingType": "bad"
+        }
+    ]
+}

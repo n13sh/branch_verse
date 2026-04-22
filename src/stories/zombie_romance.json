@@ -1,0 +1,97 @@
+{
+    "storyId": "zombie_romance",
+    "title": "Love in the Time of Zombies",
+    "description": "The world ended 3 years ago. You've been surviving alone. Then you met Alex. Can love bloom in a field of rot?",
+    "genre": "romance",
+    "difficulty": 3,
+    "estimatedTime": "20 min",
+    "attributesConfig": [
+        {
+            "id": "affection",
+            "label": "Alex's Affection",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 20,
+            "color": "bg-pink-500"
+        },
+        {
+            "id": "supplies",
+            "label": "Canned Food",
+            "type": "number",
+            "defaultValue": 3
+        },
+        {
+            "id": "infection",
+            "label": "Infection Risk",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 0,
+            "color": "bg-green-500"
+        }
+    ],
+    "startNode": "supermarket",
+    "nodes": [
+        {
+            "id": "supermarket",
+            "text": "You're scavenging in a ruined Whole Foods. Alex is covering the door. 'Hurry up,' Alex whispers. 'I hear them.'",
+            "imagePrompt": "Ruined supermarket interior, dusty shelves, character holding a bat, tension, romantic lighting mixed with horror",
+            "choices": [
+                {
+                    "text": "Grab the chocolates (For Alex)",
+                    "next": "grab_choc",
+                    "effects": {
+                        "affection": 10,
+                        "supplies": 0
+                    }
+                },
+                {
+                    "text": "Grab the beans (Survival)",
+                    "next": "grab_beans",
+                    "effects": {
+                        "supplies": 2
+                    }
+                }
+            ]
+        },
+        {
+            "id": "grab_choc",
+            "text": "You toss the dusty heart-shaped box to Alex. A genuine smile breaks through the grime on their face. 'You idiot,' Alex laughs. 'We can't eat this.' But they keep it.",
+            "imagePrompt": "Close up of survivor smiling holding a dusty box of chocolates, soft lighting, emotional moment",
+            "choices": [
+                {
+                    "text": "Run for the exit",
+                    "next": "exit_run"
+                }
+            ]
+        },
+        {
+            "id": "exit_run",
+            "text": "A horde blocks the front. Alex grabs your hand. 'Roof?'",
+            "imagePrompt": "Zombie horde pressing against glass doors, two survivors holding hands ready to run",
+            "choices": [
+                {
+                    "text": "To the roof!",
+                    "next": "roof_sunset",
+                    "effects": {
+                        "infection": 10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "roof_sunset",
+            "text": "Safe. For now. The sun sets over the burning city. It's strangely beautiful. Alex leans against the parapet.",
+            "imagePrompt": "Sunset over a destroyed burning city, two silhouettes on a rooftop, romantic atmosphere",
+            "isEnding": true,
+            "endingType": "good",
+            "choices": [
+                {
+                    "text": "Share a moment",
+                    "next": "start"
+                }
+            ]
+        }
+    ]
+}

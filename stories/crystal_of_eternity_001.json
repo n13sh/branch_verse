@@ -1,0 +1,542 @@
+{
+    "storyId": "crystal_of_eternity_001",
+    "title": "The Crystal of Eternity",
+    "description": "You are Kaelen, a treasure hunter searching for the legendary Crystal of Eternity in the forbidden Whispering Woods. The crystal grants immortality, but the woods are cursed and filled with ancient traps, magical creatures, and rival hunters.",
+    "genre": "fantasy",
+    "coverImage": "https://images.unsplash.com/photo-1518709268805-07e9049d6d23?ixlib=rb-4.0.3",
+    "difficulty": 4,
+    "estimatedTime": "25-30 min",
+    "startNode": "forest_edge",
+    "attributesConfig": [
+        {
+            "id": "hp",
+            "label": "Health",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-500"
+        },
+        {
+            "id": "magic",
+            "label": "Magic",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 50,
+            "color": "bg-blue-500"
+        },
+        {
+            "id": "gold",
+            "label": "Gold",
+            "type": "text",
+            "defaultValue": 30
+        },
+        {
+            "id": "inventory",
+            "label": "Items",
+            "type": "inventory",
+            "defaultValue": ["Old Map", "Rusty Dagger"]
+        }
+    ],
+    "nodes": [
+        {
+            "id": "forest_edge",
+            "text": "The Whispering Woods loom before you, ancient trees twisting toward a blood-red sky. Your map shows three possible paths ahead. To the north, a worn trail disappears into mist. East lies a dark cave with strange blue glow. West leads to a crumbling stone bridge crossing a deep ravine. Your hand instinctively touches your rusty dagger as the wind carries whispers that sound like your name.",
+            "imagePrompt": "Dark enchanted forest edge at twilight with three path options, misty atmosphere, ancient trees, blue glow from cave entrance",
+            "choices": [
+                {
+                    "text": "Take the northern misty trail (seems safest)",
+                    "next": "misty_trail"
+                },
+                {
+                    "text": "Investigate the glowing cave (curiosity overwhelms you)",
+                    "next": "glowing_cave"
+                },
+                {
+                    "text": "Cross the stone bridge (shortest route according to map)",
+                    "next": "stone_bridge"
+                },
+                {
+                    "text": "Set up camp and observe first (cautious approach)",
+                    "next": "camp_decision",
+                    "effects": {
+                        "hp": 5,
+                        "addItem": "Herbal Tea"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "misty_trail",
+            "text": "The mist thickens with every step, curling around your ankles like ghostly fingers. Strange symbols carved into trees begin to glow faintly. You hear footsteps behind you, but when you spin around, nothing's there. The trail splits again - left toward what sounds like running water, or right where the mist seems thinner.",
+            "imagePrompt": "Foggy forest path with glowing runes on trees, mysterious atmosphere",
+            "choices": [
+                {
+                    "text": "Follow the sound of water (need to refill canteen)",
+                    "next": "enchanted_stream"
+                },
+                {
+                    "text": "Go where mist is thinner (might escape this magical fog)",
+                    "next": "ancient_clearing"
+                },
+                {
+                    "text": "Climb a tree to get your bearings",
+                    "next": "tree_observation",
+                    "requiredItems": ["Rusty Dagger"],
+                    "effects": {
+                        "hp": -5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "enchanted_stream",
+            "text": "You find a crystal-clear stream that seems to flow upward in places. Small fairy-like creatures dance above the water, giggling. One approaches you, offering a handful of glowing berries. 'Eat,' she whispers, 'or pay for passage.'",
+            "imagePrompt": "Magical stream with floating water and tiny fairies, bioluminescent plants",
+            "choices": [
+                {
+                    "text": "Eat the berries (they look delicious)",
+                    "next": "berry_effect",
+                    "effects": {
+                        "hp": 20,
+                        "magic": 15,
+                        "addItem": "Fairy Blessing"
+                    }
+                },
+                {
+                    "text": "Offer gold for passage",
+                    "next": "pay_fairies",
+                    "effects": {
+                        "gold": -15
+                    }
+                },
+                {
+                    "text": "Ignore them and drink from the stream",
+                    "next": "stream_curse",
+                    "effects": {
+                        "hp": -25,
+                        "magic": -10
+                    }
+                },
+                {
+                    "text": "Try to catch a fairy (risky)",
+                    "next": "fairy_catch"
+                }
+            ]
+        },
+        {
+            "id": "berry_effect",
+            "text": "The berries taste like pure joy! Your body tingles with new energy, and you can suddenly see magical auras around everything. The fairies laugh and point you toward a hidden path to the crystal. You feel empowered and grateful.",
+            "imagePrompt": "Person glowing with magical energy after eating mystical berries",
+            "choices": [
+                {
+                    "text": "Follow the hidden path",
+                    "next": "crystal_chamber_approach"
+                }
+            ]
+        },
+        {
+            "id": "pay_fairies",
+            "text": "The fairies snatch your gold coins and disappear into the water, but the stream parts to reveal a dry path forward. You walk carefully between the walls of water, amazed at this magic.",
+            "imagePrompt": "Path through parted water with magical shimmering",
+            "choices": [
+                {
+                    "text": "Continue forward",
+                    "next": "ancient_ruin"
+                }
+            ]
+        },
+        {
+            "id": "stream_curse",
+            "text": "The moment you touch the water, it turns ice cold and you feel weakness spread through your body. The fairies laugh cruelly and vanish. You've been cursed with the 'Water Weight' - everything you carry feels twice as heavy now.",
+            "choices": [
+                {
+                    "text": "Struggle onward",
+                    "next": "misty_trail_continue"
+                }
+            ]
+        },
+        {
+            "id": "fairy_catch",
+            "text": "You lunge for a fairy but catch only sparkling dust. The fairies shriek and swarm you, scratching and biting. You barely escape with your life, running blindly through the forest.",
+            "effects": {
+                "hp": -40,
+                "removeItem": "Rusty Dagger"
+            },
+            "choices": [
+                {
+                    "text": "Keep running!",
+                    "next": "lost_in_woods"
+                }
+            ]
+        },
+        {
+            "id": "glowing_cave",
+            "text": "The cave pulses with blue light from crystals embedded in the walls. Strange insect-like creatures skitter away as you enter. Deep within, you see three tunnels: one with warm air flowing out, one completely silent, and one where you hear rhythmic breathing.",
+            "imagePrompt": "Crystalline cave with blue glowing walls and mysterious tunnels",
+            "choices": [
+                {
+                    "text": "Take the warm air tunnel",
+                    "next": "magma_chamber"
+                },
+                {
+                    "text": "Enter the silent tunnel",
+                    "next": "silent_passage",
+                    "requiredItems": ["Old Map"],
+                    "effects": {
+                        "magic": 10
+                    }
+                },
+                {
+                    "text": "Investigate the breathing sounds",
+                    "next": "beast_lair"
+                },
+                {
+                    "text": "Mine some crystals first",
+                    "next": "mine_crystals",
+                    "effects": {
+                        "gold": 50
+                    }
+                }
+            ]
+        },
+        {
+            "id": "magma_chamber",
+            "text": "The tunnel opens to a massive underground chamber with a river of lava. A narrow stone bridge crosses it, but it looks unstable. On the far side, you can see the crystal glowing brighter than ever. A dwarf miner works nearby, panning for gold in a small stream.",
+            "imagePrompt": "Underground lava river with stone bridge, dwarf miner in background",
+            "choices": [
+                {
+                    "text": "Cross the bridge carefully",
+                    "next": "bridge_cross"
+                },
+                {
+                    "text": "Talk to the dwarf",
+                    "next": "dwarf_encounter"
+                },
+                {
+                    "text": "Look for another way around",
+                    "next": "cave_detour"
+                }
+            ]
+        },
+        {
+            "id": "bridge_cross",
+            "text": "Halfway across, stones crumble beneath you! You grab the edge, dangling over certain death. Your strength fades quickly.",
+            "effects": {
+                "hp": -15
+            },
+            "choices": [
+                {
+                    "text": "Pull yourself up (requires strength)",
+                    "next": "bridge_success",
+                    "condition": {
+                        "attribute": "hp",
+                        "operator": ">=",
+                        "value": 50
+                    }
+                },
+                {
+                    "text": "Call for help",
+                    "next": "dwarf_rescue"
+                },
+                {
+                    "text": "Try to jump to a lower ledge",
+                    "next": "ledge_landing"
+                }
+            ]
+        },
+        {
+            "id": "bridge_success",
+            "text": "With a massive effort, you haul yourself to safety! You collapse on the far side, catching your breath as the lava bubbles below. The crystal chamber is just ahead.",
+            "effects": {
+                "hp": -10,
+                "addItem": "Courage Medal"
+            },
+            "choices": [
+                {
+                    "text": "Enter the crystal chamber",
+                    "next": "crystal_chamber"
+                }
+            ]
+        },
+        {
+            "id": "dwarf_encounter",
+            "text": "'Well met, surface dweller!' the dwarf booms. 'I'm Grimnir. This cave's been good to me. I've found gold, but also something... else.' He shows you a map to a hidden treasure room. 'For 20 gold, it's yours.'",
+            "choices": [
+                {
+                    "text": "Buy the map",
+                    "next": "buy_map",
+                    "condition": {
+                        "attribute": "gold",
+                        "operator": ">=",
+                        "value": 20
+                    },
+                    "effects": {
+                        "gold": -20,
+                        "addItem": "Dwarf Treasure Map"
+                    }
+                },
+                {
+                    "text": "Ask about the crystal",
+                    "next": "ask_crystal"
+                },
+                {
+                    "text": "Trade your dagger for information",
+                    "next": "trade_dagger",
+                    "effects": {
+                        "removeItem": "Rusty Dagger",
+                        "addItem": "Dwarf Information"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "ask_crystal",
+            "text": "Grimnir's face darkens. 'The crystal? It's protected by an ancient guardian. Many have tried, few have survived. But...' he lowers his voice, 'there's a way. You need the Tears of the Moon, collected during a lunar eclipse. I happen to have some. 50 gold.'",
+            "choices": [
+                {
+                    "text": "Buy the Tears of the Moon",
+                    "next": "buy_tears",
+                    "condition": {
+                        "attribute": "gold",
+                        "operator": ">=",
+                        "value": 50
+                    },
+                    "effects": {
+                        "gold": -50,
+                        "addItem": "Tears of the Moon"
+                    }
+                },
+                {
+                    "text": "Can't afford it, ask for a job",
+                    "next": "dwarf_job"
+                },
+                {
+                    "text": "Try to steal it (risky)",
+                    "next": "steal_attempt"
+                }
+            ]
+        },
+        {
+            "id": "dwarf_job",
+            "text": "Grimnir laughs. 'A worker! I like that. Help me mine for an hour, and I'll give you the Tears for free.' You spend an exhausting hour swinging a pickaxe, but you earn the Tears and some gold!",
+            "effects": {
+                "hp": -20,
+                "gold": 30,
+                "addItem": "Tears of the Moon"
+            },
+            "choices": [
+                {
+                    "text": "Thank him and head to the crystal",
+                    "next": "crystal_chamber"
+                }
+            ]
+        },
+        {
+            "id": "stone_bridge",
+            "text": "The ancient bridge groans under your weight. Below, a bottomless chasm waits. In the center, a hooded figure stands motionless, blocking your path. 'Answer my riddle, traveler, or turn back,' it rasps.",
+            "imagePrompt": "Ancient stone bridge over chasm with hooded figure",
+            "choices": [
+                {
+                    "text": "Agree to answer the riddle",
+                    "next": "riddle"
+                },
+                {
+                    "text": "Try to rush past",
+                    "next": "rush_past"
+                },
+                {
+                    "text": "Offer gold for passage",
+                    "next": "bribe_figure"
+                },
+                {
+                    "text": "Use magic to reveal its true form",
+                    "next": "reveal_figure",
+                    "condition": {
+                        "attribute": "magic",
+                        "operator": ">=",
+                        "value": 40
+                    },
+                    "effects": {
+                        "magic": -20
+                    }
+                }
+            ]
+        },
+        {
+            "id": "riddle",
+            "text": "'I speak all languages but have no mouth. I can be cracked, made, told, and played. What am I?' The figure waits patiently.",
+            "choices": [
+                {
+                    "text": "A code",
+                    "next": "wrong_riddle"
+                },
+                {
+                    "text": "A book",
+                    "next": "wrong_riddle"
+                },
+                {
+                    "text": "A joke",
+                    "next": "correct_riddle"
+                },
+                {
+                    "text": "A mirror",
+                    "next": "wrong_riddle"
+                }
+            ]
+        },
+        {
+            "id": "correct_riddle",
+            "text": "'Correct. A joke,' the figure nods. 'You may pass.' It dissolves into mist, revealing the path forward. You've outsmarted the guardian!",
+            "effects": {
+                "addItem": "Guardian's Respect"
+            },
+            "choices": [
+                {
+                    "text": "Cross to the other side",
+                    "next": "ancient_ruin"
+                }
+            ]
+        },
+        {
+            "id": "wrong_riddle",
+            "text": "'Incorrect.' The figure raises a hand, and you feel yourself pushed backward off the bridge! You grab the edge just in time, dangling precariously.",
+            "effects": {
+                "hp": -30
+            },
+            "choices": [
+                {
+                    "text": "Climb back up",
+                    "next": "climb_back",
+                    "effects": {
+                        "hp": -10
+                    }
+                },
+                {
+                    "text": "Let go and hope for the best",
+                    "next": "fall_into_chasm"
+                }
+            ]
+        },
+        {
+            "id": "crystal_chamber",
+            "text": "You've found it! The Crystal of Eternity floats in the center of a magnificent chamber, pulsing with otherworldly light. But it's protected by a spectral guardian - an ancient warrior made of pure energy. Behind you, you hear footsteps - another treasure hunter has followed you! It's your rival, Selene.",
+            "imagePrompt": "Magnificent crystal chamber with floating magical crystal and spectral guardian",
+            "choices": [
+                {
+                    "text": "Fight the guardian with magic",
+                    "next": "magic_battle",
+                    "condition": {
+                        "attribute": "magic",
+                        "operator": ">=",
+                        "value": 50
+                    }
+                },
+                {
+                    "text": "Use the Tears of the Moon",
+                    "next": "use_tears",
+                    "requiredItems": ["Tears of the Moon"]
+                },
+                {
+                    "text": "Let Selene go first (trick her)",
+                    "next": "let_selene_first"
+                },
+                {
+                    "text": "Try to negotiate with the guardian",
+                    "next": "negotiate_guardian"
+                },
+                {
+                    "text": "Grab the crystal and run!",
+                    "next": "grab_and_run"
+                }
+            ]
+        },
+        {
+            "id": "magic_battle",
+            "text": "You unleash your magical power against the guardian. It's a fierce battle of light and energy! Sparks fly as you push harder than ever before. The guardian wavers but fights back fiercely.",
+            "effects": {
+                "magic": -40,
+                "hp": -20
+            },
+            "choices": [
+                {
+                    "text": "Keep fighting!",
+                    "next": "continue_battle"
+                },
+                {
+                    "text": "Try a different approach",
+                    "next": "crystal_chamber"
+                }
+            ]
+        },
+        {
+            "id": "continue_battle",
+            "text": "With a final surge of power, you dispel the guardian! It fades with a grateful sigh, as if finally released from its duty. The crystal is yours for the taking! But Selene lunges for it at the same moment.",
+            "choices": [
+                {
+                    "text": "Fight Selene for it",
+                    "next": "fight_selene"
+                },
+                {
+                    "text": "Offer to share its power",
+                    "next": "share_crystal"
+                },
+                {
+                    "text": "Let her take it (it might be cursed)",
+                    "next": "selene_takes_crystal"
+                }
+            ]
+        },
+        {
+            "id": "use_tears",
+            "text": "You sprinkle the Tears of the Moon toward the guardian. It touches the spectral form and the guardian smiles peacefully, then fades away like morning mist. The path is clear! Selene watches in amazement from the entrance.",
+            "choices": [
+                {
+                    "text": "Claim the crystal",
+                    "next": "claim_crystal"
+                },
+                {
+                    "text": "Invite Selene to share it",
+                    "next": "share_crystal"
+                }
+            ]
+        },
+        {
+            "id": "claim_crystal",
+            "text": "You approach the floating crystal. As your hand touches it, you feel infinite knowledge and power flow through you. You've gained immortality, but you also feel the weight of eternal responsibility. Selene approaches slowly, awe in her eyes.",
+            "isEnding": true,
+            "endingType": "Good"
+        },
+        {
+            "id": "share_crystal",
+            "text": "You and Selene touch the crystal together. Instead of splitting, the power multiplies, creating a bond between you. You become eternal partners, guardians of the forest, using your power to protect rather than rule. A beautiful friendship forged in magic.",
+            "isEnding": true,
+            "endingType": "Best"
+        },
+        {
+            "id": "selene_takes_crystal",
+            "text": "Selene grabs the crystal and screams - it's corrupting her! Her eyes turn black as dark magic consumes her. She becomes the new guardian, cursed to protect the crystal forever. You barely escape with your life, haunted by what you witnessed.",
+            "isEnding": true,
+            "endingType": "Bad"
+        },
+        {
+            "id": "grab_and_run",
+            "text": "You dash forward, grab the crystal, and run! The guardian shrieks and gives chase, but you're too fast. You burst from the cave into sunlight, the crystal clutched to your chest. But as you examine it, you realize - it's a fake! A decoy! The real crystal remains in the chamber, and you're now being hunted by an angry guardian forever.",
+            "isEnding": true,
+            "endingType": "Neutral"
+        },
+        {
+            "id": "lost_in_woods",
+            "text": "You're completely lost. The forest seems to shift around you, playing tricks. Days pass as you wander. You find your way out eventually, but you never find the crystal. Sometimes, at night, you still hear fairy laughter.",
+            "isEnding": true,
+            "endingType": "Bad"
+        },
+        {
+            "id": "fall_into_chasm",
+            "text": "You fall... and fall... and fall. You wake up in a strange underground river, swept away from the forest entirely. You survive, but you're miles from your goal. The adventure ends here, but your survival instinct remains strong.",
+            "isEnding": true,
+            "endingType": "Neutral"
+        }
+    ]
+}

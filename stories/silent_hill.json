@@ -1,0 +1,386 @@
+{
+    "storyId": "silent_hill_003",
+    "title": "Shadows of Silent Hill",
+    "description": "You inherit an abandoned mansion from a great-aunt you never knew. The catch: you must spend one night in Silent Hill mansion to claim your inheritance. Locals whisper about disappearances, strange lights, and a curse spanning generations. As midnight approaches, you realize the whispers are true - and something in the mansion is waiting for you.",
+    "genre": "horror",
+    "coverImage": "https://images.unsplash.com/photo-1575517111479-e7f6e4a97c6c?ixlib=rb-4.0.3",
+    "difficulty": 4,
+    "estimatedTime": "25-30 min",
+    "startNode": "mansion_entrance",
+    "attributesConfig": [
+        {
+            "id": "sanity",
+            "label": "Sanity",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-purple-500"
+        },
+        {
+            "id": "hp",
+            "label": "Health",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-500"
+        },
+        {
+            "id": "clues",
+            "label": "Clues Found",
+            "type": "text",
+            "defaultValue": 0
+        },
+        {
+            "id": "inventory",
+            "label": "Items",
+            "type": "inventory",
+            "defaultValue": ["Flashlight", "Old Key", "Great-Aunt's Diary"]
+        }
+    ],
+    "nodes": [
+        {
+            "id": "mansion_entrance",
+            "text": "Silent Hill mansion looms before you, Victorian Gothic spires scratching at a moonless sky. The iron gate creaks open by itself. Your flashlight cuts through the darkness, revealing overgrown gardens and a shattered fountain. The front door is massive oak, slightly ajar. From inside, you hear... music? A music box, tinkling faintly. The lawyer said the mansion has been empty for 50 years. The hair on your neck stands up.",
+            "imagePrompt": "Gothic Victorian mansion at night, overgrown garden, moonlight, fog",
+            "choices": [
+                {
+                    "text": "Enter through the front door",
+                    "next": "grand_foyer"
+                },
+                {
+                    "text": "Circle around to the back",
+                    "next": "back_garden"
+                },
+                {
+                    "text": "Check the cemetery plot first",
+                    "next": "family_cemetery"
+                },
+                {
+                    "text": "Call the lawyer to confirm this is normal",
+                    "next": "phone_call"
+                }
+            ]
+        },
+        {
+            "id": "grand_foyer",
+            "text": "The door slams shut behind you with thunderous finality. You're in a grand foyer with a sweeping staircase, dusty chandeliers, and portraits of stern-faced ancestors. The music box stops. In the silence, you hear breathing - but you're alone. Three paths: the library to your left, the dining room to your right, or upstairs to the bedrooms.",
+            "imagePrompt": "Dark Victorian foyer with grand staircase and portraits, dusty atmosphere",
+            "choices": [
+                {
+                    "text": "Explore the library",
+                    "next": "library"
+                },
+                {
+                    "text": "Check the dining room",
+                    "next": "dining_room"
+                },
+                {
+                    "text": "Go upstairs",
+                    "next": "upstairs_landing"
+                },
+                {
+                    "text": "Examine the portraits closely",
+                    "next": "portraits",
+                    "effects": {
+                        "sanity": -5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "library",
+            "text": "Thousands of books line the walls, but something's wrong - all the titles are in languages you can't read. A fireplace crackles to life as you enter, though no one lit it. A comfortable armchair has a book open, as if someone just got up. On the desk, a journal labeled 'PROPERTY OF EVELYN BLACKWOOD' - your great-aunt. Do you read it?",
+            "imagePrompt": "Old library with crackling fireplace and mysterious open book",
+            "choices": [
+                {
+                    "text": "Read the journal",
+                    "next": "read_journal",
+                    "effects": {
+                        "clues": 2
+                    }
+                },
+                {
+                    "text": "Search the fireplace",
+                    "next": "fireplace_search"
+                },
+                {
+                    "text": "Check the bookshelves for hidden doors",
+                    "next": "secret_door"
+                },
+                {
+                    "text": "Sit in the armchair (it feels... warm)",
+                    "next": "warm_chair",
+                    "effects": {
+                        "sanity": -10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "read_journal",
+            "text": "'October 15th, 1973. It's back. The shadow in the corner. It watches while I sleep. I've tried everything - salt, iron, the old prayers. Nothing works. It wants something from me, from our bloodline. I can't destroy it, but I can trap it. If you're reading this, my dear niece/nephew, I'm so sorry. You must finish what I started. Find the four talismans hidden in the mansion and place them in the ritual circle in the basement. Only then will the shadow be bound forever. But be warned - it knows you're here now.'",
+            "choices": [
+                {
+                    "text": "Find the talismans",
+                    "next": "talisman_quest"
+                },
+                {
+                    "text": "This is crazy, leave the mansion!",
+                    "next": "attempt_leave"
+                },
+                {
+                    "text": "Call out to your aunt's spirit",
+                    "next": "call_spirit"
+                }
+            ]
+        },
+        {
+            "id": "talisman_quest",
+            "text": "You now know your mission: find four talismans hidden throughout the mansion. The journal mentions locations: 'The first lies with the family that never leaves. The second rests where the lady weeps. The third hides in the master's private thoughts. The fourth guards the threshold between worlds.' Cryptic, but you have to try.",
+            "choices": [
+                {
+                    "text": "Search the family cemetery",
+                    "next": "family_cemetery_search"
+                },
+                {
+                    "text": "Find the weeping lady (a painting? statue?)",
+                    "next": "weeping_lady"
+                },
+                {
+                    "text": "Look for the master's study",
+                    "next": "masters_study"
+                },
+                {
+                    "text": "Investigate the threshold (front door? basement?)",
+                    "next": "threshold"
+                }
+            ]
+        },
+        {
+            "id": "family_cemetery_search",
+            "text": "The family cemetery holds generations of Blackwoods. One grave is newer than the others - your great-aunt Evelyn's. Beside it, a small mausoleum. 'THE FAMILY THAT NEVER LEAVES' - the mausoleum contains the remains of the family, they never leave indeed. The door is padlocked.",
+            "choices": [
+                {
+                    "text": "Use your old key on the padlock",
+                    "next": "mausoleum_open",
+                    "requiredItems": ["Old Key"]
+                },
+                {
+                    "text": "Try to break the lock",
+                    "next": "break_lock",
+                    "effects": {
+                        "hp": -5
+                    }
+                },
+                {
+                    "text": "Look for another way in",
+                    "next": "cemetery_search"
+                }
+            ]
+        },
+        {
+            "id": "mausoleum_open",
+            "text": "Inside, shelves of coffins line the walls. In the center, a pedestal holds the first talisman - a silver amulet shaped like a crescent moon. As you reach for it, the coffins begin rattling. You grab it and run, slamming the door behind you. First talisman acquired!",
+            "effects": {
+                "addItem": "Moon Talisman",
+                "sanity": -15,
+                "clues": 1
+            },
+            "choices": [
+                {
+                    "text": "Find the next talisman",
+                    "next": "weeping_lady"
+                }
+            ]
+        },
+        {
+            "id": "weeping_lady",
+            "text": "In the upstairs hallway, you find a life-sized portrait of a beautiful woman crying tears of blood. 'THE LADY WEEPS' - the painting. But as you watch, the tears seem to move, dripping down the canvas. Behind the painting, you hear a faint sobbing.",
+            "choices": [
+                {
+                    "text": "Touch the painting",
+                    "next": "touch_painting",
+                    "effects": {
+                        "sanity": -20
+                    }
+                },
+                {
+                    "text": "Look behind the painting",
+                    "next": "behind_painting"
+                },
+                {
+                    "text": "Speak to the crying woman",
+                    "next": "speak_to_spirit"
+                }
+            ]
+        },
+        {
+            "id": "behind_painting",
+            "text": "You pull the painting aside, revealing a hidden safe. A combination lock requires three numbers. On the painting's frame, you notice numbers carved: 7, 13, 42. Could these be it?",
+            "choices": [
+                {
+                    "text": "Try 7-13-42",
+                    "next": "safe_open"
+                },
+                {
+                    "text": "Try the year your aunt died",
+                    "next": "wrong_combo"
+                },
+                {
+                    "text": "Use the diary for clues",
+                    "next": "diary_combo",
+                    "requiredItems": ["Great-Aunt's Diary"]
+                }
+            ]
+        },
+        {
+            "id": "safe_open",
+            "text": "The safe clicks open! Inside rests the second talisman - a sun-shaped gold medallion. But as you take it, the crying grows louder, and you feel cold hands on your shoulders. You spin around - nothing there. You run from the room, talisman clutched tight.",
+            "effects": {
+                "addItem": "Sun Talisman",
+                "sanity": -10
+            },
+            "choices": [
+                {
+                    "text": "Find the next talisman",
+                    "next": "masters_study"
+                }
+            ]
+        },
+        {
+            "id": "masters_study",
+            "text": "The master's study is locked. On the door, a brass nameplate: 'JONAH BLACKWOOD - 1850-1892' - the family patriarch. 'THE MASTER'S PRIVATE THOUGHTS' - maybe his journals are inside. The keyhole is old and ornate.",
+            "choices": [
+                {
+                    "text": "Pick the lock",
+                    "next": "pick_lock"
+                },
+                {
+                    "text": "Kick the door down",
+                    "next": "kick_door",
+                    "effects": {
+                        "hp": -10
+                    }
+                },
+                {
+                    "text": "Look for the key elsewhere",
+                    "next": "search_key"
+                }
+            ]
+        },
+        {
+            "id": "pick_lock",
+            "text": "You're no locksmith, but you manage to get the door open after several tense minutes. Inside, the study is perfectly preserved. On the desk, a journal lies open. As you read, you learn Jonah discovered the shadow entity and tried to make a deal with it - immortality in exchange for the souls of his descendants. The deal failed, but the entity remained bound to the bloodline. The third talisman is hidden in the wall safe behind the painting of Jonah himself.",
+            "effects": {
+                "clues": 2
+            },
+            "choices": [
+                {
+                    "text": "Find the wall safe",
+                    "next": "jonah_safe"
+                }
+            ]
+        },
+        {
+            "id": "jonah_safe",
+            "text": "Behind Jonah's portrait, a safe. This one has a riddle: 'I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?' The answer unlocks the safe.",
+            "choices": [
+                {
+                    "text": "A map",
+                    "next": "correct_riddle2"
+                },
+                {
+                    "text": "A globe",
+                    "next": "wrong_riddle2"
+                },
+                {
+                    "text": "A painting",
+                    "next": "wrong_riddle2"
+                }
+            ]
+        },
+        {
+            "id": "correct_riddle2",
+            "text": "Correct! The safe opens, revealing the third talisman - a star-shaped amulet. The room grows cold, and Jonah's portrait seems to watch you with disapproval. You take it and leave quickly.",
+            "effects": {
+                "addItem": "Star Talisman"
+            },
+            "choices": [
+                {
+                    "text": "Find the final talisman",
+                    "next": "threshold"
+                }
+            ]
+        },
+        {
+            "id": "threshold",
+            "text": "The final talisman guards the threshold between worlds. In the basement, you find a ritual circle drawn in salt and chalk. In the center, a pedestal waits for four talismans. But something else is here - a swirling darkness in the corner, taking shape. The shadow entity manifests, whispering: 'You should not have come, child of my enemy. This is my home now.'",
+            "imagePrompt": "Dark basement with ritual circle and shadow entity forming from darkness",
+            "choices": [
+                {
+                    "text": "Place the three talismans and hope",
+                    "next": "three_talismans",
+                    "condition": {
+                        "attribute": "inventory",
+                        "operator": "hasItems",
+                        "value": ["Moon Talisman", "Sun Talisman", "Star Talisman"]
+                    }
+                },
+                {
+                    "text": "Fight the shadow with light",
+                    "next": "fight_shadow",
+                    "requiredItems": ["Flashlight"]
+                },
+                {
+                    "text": "Try to communicate with it",
+                    "next": "communicate_shadow"
+                },
+                {
+                    "text": "Run and find the fourth talisman first",
+                    "next": "find_fourth"
+                }
+            ]
+        },
+        {
+            "id": "find_fourth",
+            "text": "You run from the basement, the shadow chasing you. Where is the fourth talisman? 'Guards the threshold between worlds' - the front door! You race to the entrance and find, embedded in the doorframe, a final amulet - a comet-shaped talisman. You grab it as shadow tendrils reach for you, then race back to the basement.",
+            "effects": {
+                "addItem": "Comet Talisman",
+                "hp": -20,
+                "sanity": -30
+            },
+            "choices": [
+                {
+                    "text": "Place all four talismans",
+                    "next": "ritual_complete"
+                }
+            ]
+        },
+        {
+            "id": "ritual_complete",
+            "text": "You slam the four talismans onto the pedestal. Light explodes outward! The shadow screams, thrashing, trying to escape. The talismans glow brighter and brighter until the shadow is pulled into the pedestal and sealed with a thunderclap. Silence. The mansion feels... clean. Peaceful. Your great-aunt's voice whispers 'Thank you.' You've broken the curse and can claim your inheritance. As dawn breaks, you walk out of Silent Hill mansion, free.",
+            "isEnding": true,
+            "endingType": "Good"
+        },
+        {
+            "id": "three_talismans",
+            "text": "You place three talismans, but the fourth is missing. The ritual fails. The shadow laughs and consumes you, adding your soul to its collection. You become another ghost in Silent Hill mansion, forever waiting.",
+            "isEnding": true,
+            "endingType": "Bad"
+        },
+        {
+            "id": "fight_shadow",
+            "text": "Your flashlight seems so weak against the ancient evil. It laughs and extinguishes the light, then... nothing. You never wake up.",
+            "isEnding": true,
+            "endingType": "Bad"
+        },
+        {
+            "id": "communicate_shadow",
+            "text": "You speak calmly to the shadow, asking what it wants. It pauses. 'I was human once. Betrayed by your ancestor. Trapped here, twisted into this form. I want peace.' You offer to help it cross over. It guides you to all four talismans and together you perform a ritual that frees it. It thanks you and fades, leaving the mansion peaceful at last.",
+            "isEnding": true,
+            "endingType": "Best"
+        }
+    ]
+}

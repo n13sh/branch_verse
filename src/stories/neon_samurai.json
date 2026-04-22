@@ -1,0 +1,51 @@
+{
+    "storyId": "neon_samurai",
+    "title": "The Neon Samurai",
+    "genre": "scifi",
+    "description": "Cyberpunk action in the rain-soaked streets of Neo-Tokyo.",
+    "difficulty": 3,
+    "estimatedTime": "15 min",
+    "attributesConfig": [
+        {
+            "id": "honor",
+            "label": "Honor",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-600"
+        }
+    ],
+    "startNode": "start",
+    "nodes": [
+        {
+            "id": "start",
+            "text": "Rain slicks the neon-drenched streets of Sector 4. Your katana hums with energy at your hip. The target is in the nightclub ahead.",
+            "imagePrompt": "Cyberpunk street with neon signs, rain, silhouette of samurai with glowing sword",
+            "choices": [
+                {
+                    "text": "Kick down the door",
+                    "next": "combat"
+                },
+                {
+                    "text": "Sneak through the vents",
+                    "next": "stealth"
+                }
+            ]
+        },
+        {
+            "id": "combat",
+            "text": "You burst in, blade flashing. Security droids turn to face you.",
+            "imagePrompt": "Dynamic action scene, glowing sword slashing robot",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        },
+        {
+            "id": "stealth",
+            "text": "You drop silently from the ceiling. They never saw you coming.",
+            "imagePrompt": "View from ceiling rafters looking down at guards",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        }
+    ]
+}

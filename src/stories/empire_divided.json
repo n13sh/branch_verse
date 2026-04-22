@@ -1,0 +1,120 @@
+{
+    "storyId": "empire_divided",
+    "title": "Empire Divided",
+    "description": "The Emperor is ailing. The borders are under siege. As the Grand Strategist, you must balance diplomacy, war, and the economy to save the nation.",
+    "genre": "strategy",
+    "difficulty": 4,
+    "estimatedTime": "45 min",
+    "attributesConfig": [
+        {
+            "id": "support",
+            "label": "Support",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 50,
+            "color": "bg-green-600"
+        },
+        {
+            "id": "strength",
+            "label": "Army",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 40,
+            "color": "bg-red-700"
+        },
+        {
+            "id": "treasury",
+            "label": "Gold",
+            "type": "number",
+            "defaultValue": 1000
+        }
+    ],
+    "startNode": "war_room",
+    "nodes": [
+        {
+            "id": "war_room",
+            "text": "Generals argue around the table using holographic maps. The Northern Barbarians are raiding villages. The Southern Merchants demand tax cuts.",
+            "imagePrompt": "Futuristic war room table, generals arguing, holographic map of kingdom, tense atmosphere",
+            "choices": [
+                {
+                    "text": "Mobilize the Army North",
+                    "next": "mobilize_north",
+                    "effects": {
+                        "treasury": -200,
+                        "strength": 10,
+                        "support": 5
+                    }
+                },
+                {
+                    "text": "Appease Merchants",
+                    "next": "appease_merchants",
+                    "effects": {
+                        "treasury": -100,
+                        "support": 10,
+                        "strength": -5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "mobilize_north",
+            "text": "The legions march. It costs gold, but the people cheer for safety. However, the South is left vulnerable.",
+            "imagePrompt": "Legions of soldiers marching, banners flying, medieval/sci-fi blend armor",
+            "choices": [
+                {
+                    "text": "Fortify the Capital",
+                    "next": "fortify_capital",
+                    "effects": {
+                        "treasury": -300
+                    }
+                },
+                {
+                    "text": "Tax the War",
+                    "next": "tax_war",
+                    "effects": {
+                        "treasury": 400,
+                        "support": -20
+                    }
+                }
+            ]
+        },
+        {
+            "id": "appease_merchants",
+            "text": "The merchants are pleased. Trade flows. But the Northern raids intensify. A village burns.",
+            "imagePrompt": "Burning village in distance, merchant counting gold in foreground, contrast",
+            "choices": [
+                {
+                    "text": "Hire Mercenaries",
+                    "next": "hire_mercs",
+                    "effects": {
+                        "treasury": -500,
+                        "strength": 20
+                    }
+                }
+            ]
+        },
+        {
+            "id": "hire_mercs",
+            "text": "The Black Company arrives. Ruthless, but effective. They push back the raiders.",
+            "imagePrompt": "Mercenary captain cleaning sword, scarred face, piles of gold",
+            "isEnding": true,
+            "endingType": "neutral"
+        },
+        {
+            "id": "fortify_capital",
+            "text": "The walls are strengthened. The Empire survives the winter, though the outer lands suffer. You held the line.",
+            "imagePrompt": "Massive fortified city walls, snow falling, flags waving",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "tax_war",
+            "text": "The people revolt! Riots in the streets. The army turns back to quell the uprising. The Empire collapses from within.",
+            "imagePrompt": "City in flames, rioters throwing stones, statues toppling",
+            "isEnding": true,
+            "endingType": "bad"
+        }
+    ]
+}

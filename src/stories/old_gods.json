@@ -1,0 +1,51 @@
+{
+    "storyId": "old_gods",
+    "title": "Whispers of the Old Gods",
+    "genre": "horror",
+    "description": "Lovecraftian horror in a 1920s seaside town.",
+    "difficulty": 4,
+    "estimatedTime": "25 min",
+    "attributesConfig": [
+        {
+            "id": "sanity",
+            "label": "Sanity",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 80,
+            "color": "bg-purple-900"
+        }
+    ],
+    "startNode": "start",
+    "nodes": [
+        {
+            "id": "start",
+            "text": "The fog over Innsmouth brings a chill that penetrates the bone. You arrived looking for your missing brother, but found only strange symbols painted on the doors.",
+            "imagePrompt": "Foggy cobblestone street at night, gas lamps, ominous shadows",
+            "choices": [
+                {
+                    "text": "Visit the Tavern",
+                    "next": "tavern"
+                },
+                {
+                    "text": "Walk to the Docks",
+                    "next": "docks"
+                }
+            ]
+        },
+        {
+            "id": "tavern",
+            "text": "The locals stop talking as you enter. They all have the same wide, unblinking eyes.",
+            "imagePrompt": "Dimly lit tavern interior, suspicious patrons looking at viewer",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        },
+        {
+            "id": "docks",
+            "text": "The black water laps hungrily at the pier. Something large moves beneath the surface.",
+            "imagePrompt": "Dark ocean at night, tentacles breaking surface",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        }
+    ]
+}

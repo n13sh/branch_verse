@@ -1,0 +1,130 @@
+{
+  "storyId": "core2090",
+  "title": "Core 2090",
+  "description": "A sci-fi thriller beneath Earth's crust.",
+  "startNode": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "text": "You descend into the Earth's core facility. The heat is intense, even through your suit.",
+      "background": "start.webp",
+      "imagePrompt": "Futuristic underground mining facility near earth core, glowing lava cracks, cinematic sci-fi, dark metallic textures, orange ambient lighting, 4k, mysterious atmosphere",
+      "choices": [
+        {
+          "text": "Inspect the reactor",
+          "next": "reactor_room"
+        },
+        {
+          "text": "Talk to Commander Rael",
+          "next": "commander_room"
+        }
+      ]
+    },
+    {
+      "id": "reactor_room",
+      "text": " The reactor is unstable. Sparks fly as the core pulses with a dangerous rhythm.",
+      "background": "reactor_room.webp",
+      "imagePrompt": "Sci-fi reactor room, unstable energy core pulsing blue and violet, sparks flying, industrial pipes, warning lights, chaotic energy, cinematic lighting, 4k",
+      "choices": [
+        {
+          "text": "Attempt manual shutdown",
+          "next": "shutdown_attempt",
+          "effects": { "morality": 1 }
+        },
+        {
+          "text": "Evacuate the sector",
+          "next": "evacuate",
+          "effects": { "morality": -1 }
+        }
+      ]
+    },
+    {
+      "id": "commander_room",
+      "text": "Commander Rael looks worried. 'We have a breach in Sector 7,' he says.",
+      "background": "commander_room.webp",
+      "imagePrompt": "Futuristic command center, holographic displays, dark room with blue screen glow, serious atmosphere, metallic walls, sci-fi interior, 4k",
+      "choices": [
+        {
+          "text": "Offer to investigate",
+          "next": "sector_7"
+        },
+        {
+          "text": "Ask for backup",
+          "next": "ask_backup"
+        }
+      ]
+    },
+     {
+      "id": "shutdown_attempt",
+      "text": "You pull the levers. The humming stops. Silence falls over the room.",
+      "background": "shutdown_attempt.webp",
+      "imagePrompt": "Silent industrial reactor room, dark, steam rising from cooling pipes, machinery powering down, atmospheric shadows, cinematic sci-fi, 4k",
+      "choices": [
+        {
+          "text": "Report success",
+          "next": "ending_hero"
+        }
+      ]
+    },
+    {
+      "id": "evacuate",
+      "text": "You run. Behind you, the reactor explodes, sealing the facility forever.",
+      "background": "evacuate.webp",
+      "imagePrompt": "Explosion in a sci-fi corridor, debris flying, fire and smoke, dynamic action shot, cinematic lighting, 4k, dramatic perspective",
+      "choices": [
+         {
+          "text": "Escape to surface",
+          "next": "ending_survivor"
+        }
+      ]
+    },
+    {
+      "id": "sector_7",
+      "text": "Sector 7 is dark. Something moves in the shadows.",
+      "background": "sector_7.webp",
+      "imagePrompt": "Dark sci-fi corridor, flickering lights, eerie shadows, metallic floor, sense of danger, cinematic horror atmosphere, 4k",
+      "choices": [
+        {
+          "text": "Turn on flashlight",
+          "next": "ending_mystery"
+        }
+      ]
+    },
+     {
+      "id": "ask_backup",
+      "text": "Rael shakes his head. 'No time. You're the only one close enough.'",
+      "background": "ask_backup.webp",
+      "imagePrompt": "Close up of futuristic command console, urgency, red alert lights reflecting on surfaces, intense atmosphere, cinematic sci-fi, 4k",
+      "choices": [
+        {
+          "text": "Go to Sector 7",
+          "next": "sector_7"
+        }
+      ]
+    },
+    {
+      "id": "ending_hero",
+      "text": "You saved the facility. The core is stable.",
+      "isEnding": true,
+      "endingType": "good",
+      "background": "ending_hero.webp",
+      "imagePrompt": "Futuristic city skyline at sunrise, hopeful atmosphere, golden light, clean sci-fi architecture, 4k, majestic view"
+    },
+    {
+      "id": "ending_survivor",
+      "text": "You survived, but the facility is lost.",
+      "isEnding": true,
+      "endingType": "neutral",
+       "background": "ending_survivor.webp",
+      "imagePrompt": "Desolate landscape with smoke rising in distance, survivor standing on a ridge looking back, melancholic atmosphere, cinematic lighting, 4k"
+    },
+    {
+      "id": "ending_mystery",
+      "text": "The shadows consume you. Your signal is lost.",
+      "isEnding": true,
+      "endingType": "bad",
+       "background": "ending_mystery.webp",
+      "imagePrompt": "Fade to black, static interference, glitch effect, dark and mysterious abstract visuals, cinematic horror ending, 4k"
+    }
+  ]
+}

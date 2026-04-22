@@ -1,0 +1,60 @@
+{
+    "storyId": "last_starship_2090",
+    "title": "The Last Starship",
+    "genre": "scifi",
+    "description": "Survival horror in deep space. You are the last survivor of the UCS Chimera.",
+    "difficulty": 4,
+    "estimatedTime": "15 min",
+    "attributesConfig": [
+        {
+            "id": "oxygen",
+            "label": "Oxygen",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 50,
+            "color": "bg-blue-500"
+        },
+        {
+            "id": "battery",
+            "label": "Battery",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 80,
+            "color": "bg-yellow-500"
+        }
+    ],
+    "startNode": "start",
+    "nodes": [
+        {
+            "id": "start",
+            "text": "The alarms have finally stopped. Now there is only the hum of the life support and the vast silence of space. The crew is gone. I am alone.",
+            "imagePrompt": "Dark interior of a spaceship cockpit looking out at a nebula, red emergency lighting, lonely atmosphere",
+            "choices": [
+                {
+                    "text": "Check Life Support",
+                    "next": "life_support"
+                },
+                {
+                    "text": "Scan for signals",
+                    "next": "scan_signals"
+                }
+            ]
+        },
+        {
+            "id": "life_support",
+            "text": "Oxygen levels are critical. The scrubbers are failing.",
+            "imagePrompt": "High tech machinery with warning lights, steam venting",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        },
+        {
+            "id": "scan_signals",
+            "text": "Static fills the screen. Wait... a faint pulse from Sector 9.",
+            "imagePrompt": "Radar screen glowing green in the dark",
+            "isEnding": true,
+            "endingType": "To Be Continued"
+        }
+    ]
+}

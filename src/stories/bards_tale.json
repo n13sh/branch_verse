@@ -1,0 +1,59 @@
+{
+    "storyId": "bards_tale",
+    "title": "The Bard's Tale",
+    "description": "You have 0 combat skills, but +100 Charisma. Can you talk your way out of a dragon's lair without getting roasted?",
+    "genre": "fantasy",
+    "difficulty": 2,
+    "estimatedTime": "15 min",
+    "attributesConfig": [
+        {
+            "id": "charisma",
+            "label": "Charisma",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-pink-400"
+        },
+        {
+            "id": "gold",
+            "label": "Gold",
+            "type": "number",
+            "defaultValue": 10
+        }
+    ],
+    "startNode": "dragon_face",
+    "nodes": [
+        {
+            "id": "dragon_face",
+            "text": "The dragon Smolderwing looms over you. Smoke curls from his nostrils. 'GIVE ME ONE REASON NOT TO EAT YOU, PUNY ELF,' he booms.",
+            "imagePrompt": "Massive red dragon face close up, bard holding a lute nervously, treasure pile in background, fantasy art style",
+            "choices": [
+                {
+                    "text": "Seduce the dragon",
+                    "next": "seduce",
+                    "effects": {
+                        "charisma": 10
+                    }
+                },
+                {
+                    "text": "Offer a song",
+                    "next": "sing_song"
+                }
+            ]
+        },
+        {
+            "id": "seduce",
+            "text": "'Your scales... they shine like rubies,' you purr. The dragon blushes (literally). 'OH STOP IT, YOU,' he giggles, accidentally melting a pile of gold.",
+            "imagePrompt": "Dragon looking flustered and blushing, bard leaning confidently on lute",
+            "isEnding": true,
+            "endingType": "good",
+            "choices": [
+                {
+                    "text": "And they lived happily ever after",
+                    "next": "start"
+                }
+            ]
+        }
+    ]
+}

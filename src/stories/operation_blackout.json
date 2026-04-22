@@ -1,0 +1,153 @@
+{
+    "storyId": "operation_blackout",
+    "title": "Operation: Blackout",
+    "description": "Deep behind enemy lines in the Ural Mountains. Your squad has one objective: Secure the nuclear launch codes before the separatists fire.",
+    "genre": "strategy",
+    "difficulty": 4,
+    "estimatedTime": "25 min",
+    "attributesConfig": [
+        {
+            "id": "stealth",
+            "label": "Stealth",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-gray-800"
+        },
+        {
+            "id": "intel",
+            "label": "Intel Collected",
+            "type": "number",
+            "defaultValue": 0
+        },
+        {
+            "id": "squad",
+            "label": "Squad Operatives",
+            "type": "number",
+            "defaultValue": 4
+        }
+    ],
+    "startNode": "drop_zone",
+    "nodes": [
+        {
+            "id": "drop_zone",
+            "text": "Halo jump complete. You land in the snow. Ghost Team is accounted for. The facility is 2 clicks north.",
+            "imagePrompt": "Special forces squad in white snow camouflage, night vision goggles, snowy forest at night, tactical",
+            "choices": [
+                {
+                    "text": "Move through the forest (Slow, Safe)",
+                    "next": "forest_approach",
+                    "effects": {
+                        "stealth": 5
+                    }
+                },
+                {
+                    "text": "Take the road (Fast, Risky)",
+                    "next": "road_ambush",
+                    "effects": {
+                        "stealth": -20
+                    }
+                }
+            ]
+        },
+        {
+            "id": "forest_approach",
+            "text": "Silence. You spot a two-man patrol. They haven't seen you.",
+            "imagePrompt": "Sniper scope view of two enemy guards smoking cigarettes in snow, crosshairs",
+            "choices": [
+                {
+                    "text": "Sync shot order",
+                    "next": "sync_shot",
+                    "effects": {
+                        "stealth": 0
+                    }
+                },
+                {
+                    "text": "Bypass them",
+                    "next": "facility_wall"
+                }
+            ]
+        },
+        {
+            "id": "sync_shot",
+            "text": "'Tango down.' The bodies drop into the snow. You recover a keycard from the officer.",
+            "imagePrompt": "Dead soldiers in snow, gloved hand picking up security keycard",
+            "choices": [
+                {
+                    "text": "Proceed to wall",
+                    "next": "facility_wall",
+                    "effects": {
+                        "intel": 1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "facility_wall",
+            "text": "The perimeter wall is electrified. Searchlights sweep the yard.",
+            "imagePrompt": "High tech military base wall, barbed wire, searchlights cutting through snow storm",
+            "choices": [
+                {
+                    "text": "Cut the power (Engineering)",
+                    "next": "cut_power",
+                    "requiredItems": [
+                        "Tech Kit"
+                    ]
+                },
+                {
+                    "text": "Grapple over between sweeps",
+                    "next": "grapple_over",
+                    "effects": {
+                        "stealth": -10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "grapple_over",
+            "text": "You make it over, but Private Miller slips. A noisy thud. A spotlight swings toward you.",
+            "imagePrompt": "Soldiers crouching in shadows against concrete wall, spotlight beam inches away, tense",
+            "choices": [
+                {
+                    "text": "Go loud! Fire at the light!",
+                    "next": "firefight",
+                    "effects": {
+                        "stealth": -100
+                    }
+                },
+                {
+                    "text": "Throw distraction rock",
+                    "next": "distraction"
+                }
+            ]
+        },
+        {
+            "id": "firefight",
+            "text": "Sirens wail. The element of surprise is gone. An APC rolls around the corner.",
+            "imagePrompt": "Intense firefight at night, muzzle flashes, tracer rounds, APC tank approaching",
+            "choices": [
+                {
+                    "text": "RPG! Take out the tank!",
+                    "next": "tank_destroyed",
+                    "effects": {
+                        "squad": -1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "tank_destroyed",
+            "text": "Miller takes the shot. The APC explodes. But Miller takes a round to the chest.",
+            "imagePrompt": "Burning tank wreckage, soldier checking on wounded comrade in snow",
+            "isEnding": true,
+            "endingType": "neutral",
+            "choices": [
+                {
+                    "text": "Mission Compromised. Abort.",
+                    "next": "start"
+                }
+            ]
+        }
+    ]
+}

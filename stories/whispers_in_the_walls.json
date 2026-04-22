@@ -1,0 +1,63 @@
+{
+  "storyId": "whispers_in_the_walls",
+  "title": "Whispers in the Walls",
+  "description": "After moving into an old countryside house, you begin hearing voices that know your deepest secrets.",
+  "genre": "psychological_horror",
+  "coverImage": "https://images.unsplash.com/photo-1505691938895-1758d7feb511",
+  "difficulty": 3,
+  "estimatedTime": "20 min",
+  "startNode": "start",
+  "attributesConfig": [
+    {
+      "id": "sanity",
+      "label": "Sanity",
+      "type": "bar",
+      "min": 0,
+      "max": 100,
+      "defaultValue": 100,
+      "color": "bg-purple-500"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "text": "The house creaks at 3:17 AM. You wake to whispering inside the walls: 'You shouldn't have come back.'",
+      "imagePrompt": "Dark abandoned house interior lit by moonlight through broken windows",
+      "choices": [
+        {
+          "text": "Investigate the basement",
+          "next": "basement",
+          "effects": { "sanity": -15 }
+        },
+        {
+          "text": "Ignore it and try to sleep",
+          "next": "sleep",
+          "effects": { "sanity": -10 }
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "text": "You find old photographs of yourself... taken yesterday.",
+      "choices": [
+        {
+          "text": "Search deeper",
+          "next": "truth",
+          "effects": { "sanity": -20 }
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "text": "You wake up buried under the floorboards.",
+      "isEnding": true,
+      "endingType": "Bad"
+    },
+    {
+      "id": "truth",
+      "text": "You realize you never left this house. The whispers are your own memories fractured by guilt.",
+      "isEnding": true,
+      "endingType": "Neutral"
+    }
+  ]
+}

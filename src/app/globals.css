@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+
+  /* CORE PALETTE */
+  --neon-blue: #00f3ff;
+  --neon-purple: #bc13fe;
+  --neon-green: #00ff9d;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(10, 10, 12, 0.6);
+}
+
+/* --- GENRE THEMES --- */
+
+/* Sci-Fi (Default) - Cyberpunk Aesthetic */
+.theme-scifi {
+  --theme-primary: #00f3ff;
+  --theme-secondary: #bc13fe;
+  --theme-accent: #00ff9d;
+  --theme-bg-gradient: linear-gradient(135deg, #050505 0%, #0a1020 100%);
+  font-family: 'Courier New', monospace;
+  /* Tech vibe */
+}
+
+/* Horror - Grimy, Blood Red */
+.theme-horror {
+  --theme-primary: #ff3333;
+  --theme-secondary: #5a0000;
+  --theme-accent: #8a0000;
+  --theme-bg-gradient: linear-gradient(135deg, #0a0000 0%, #200505 100%);
+  font-family: 'Times New Roman', serif;
+  /* Classic gothic */
+}
+
+/* Noir - Monochrome Gold */
+.theme-noir {
+  --theme-primary: #d4af37;
+  --theme-secondary: #4a4a4a;
+  --theme-accent: #f0f0f0;
+  --theme-bg-gradient: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  font-family: 'Georgia', serif;
+  /* Newspaper style */
+}
+
+/* Fantasy - Royal & Parchment */
+.theme-fantasy {
+  --theme-primary: #ffd700;
+  --theme-secondary: #228b22;
+  --theme-accent: #8b4513;
+  --theme-bg-gradient: linear-gradient(135deg, #1a1005 0%, #2a2010 100%);
+  font-family: 'Palatino Linotype', serif;
+  /* Book style */
+}
+
+/* Strategy - Tactical Blue/Orange */
+.theme-strategy {
+  --theme-primary: #4a90e2;
+  --theme-secondary: #003366;
+  --theme-accent: #f5a623;
+  --theme-bg-gradient: linear-gradient(135deg, #051020 0%, #0a2030 100%);
+  font-family: 'Arial', sans-serif;
+  /* Clean readable */
+}
+
+/* Romance - Soft Pink/Purple */
+.theme-romance {
+  --theme-primary: #ff69b4;
+  --theme-secondary: #ff1493;
+  --theme-accent: #ffb6c1;
+  --theme-bg-gradient: linear-gradient(135deg, #200510 0%, #301020 100%);
+  font-family: 'Verdana', sans-serif;
+  /* Soft rounded */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- UTILITIES --- */
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 12px;
+}
+
+/* Neon Text Glow */
+.text-glow {
+  text-shadow: 0 0 10px var(--theme-primary), 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Subtle Scanline Effect */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Animated Background Gradient */
+.animate-gradient {
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Button Hover Glow */
+.btn-glow:hover {
+  box-shadow: 0 0 15px var(--theme-primary);
+  border-color: var(--theme-primary);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+}

@@ -1,0 +1,63 @@
+{
+    "storyId": "detective_demise",
+    "title": "The Detective's Demise",
+    "description": "Someone murdered you last night. You're hovering over your own body. You have until sunrise to find out who did it before you fade away.",
+    "genre": "noir",
+    "difficulty": 5,
+    "estimatedTime": "15 min",
+    "attributesConfig": [
+        {
+            "id": "ectoplasm",
+            "label": "Spirit Energy",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-cyan-500"
+        },
+        {
+            "id": "clues",
+            "label": "Clues Found",
+            "type": "number",
+            "defaultValue": 0
+        }
+    ],
+    "startNode": "crime_scene",
+    "nodes": [
+        {
+            "id": "crime_scene",
+            "text": "Rain falls through you. Your body lies in the alley, 38. special still in hand. Lieutenant Miller is lighting a cigarette, looking at your corpse.",
+            "imagePrompt": "Ghostly perspective looking down at detective corpse in rainy alley, police tape, noir style, black and white with blue tint",
+            "choices": [
+                {
+                    "text": "Possess Miller",
+                    "next": "possess_miller",
+                    "effects": {
+                        "ectoplasm": -50
+                    }
+                },
+                {
+                    "text": "Listen to his thoughts",
+                    "next": "listen_thoughts",
+                    "effects": {
+                        "ectoplasm": -10,
+                        "clues": 1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "listen_thoughts",
+            "text": "You focus. A whisper in the static. 'Sorry, Jack. The Don made me do it.' Miller... it was Miller!",
+            "imagePrompt": "Close up of police detective looking guilty, ghostly whispers around him, smoke forming words",
+            "isEnding": true,
+            "endingType": "neutral",
+            "choices": [
+                {
+                    "text": "Haunt him forever",
+                    "next": "start"
+                }
+            ]
+        }
+    ]
+}

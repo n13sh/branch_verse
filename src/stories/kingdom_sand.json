@@ -1,0 +1,172 @@
+{
+    "storyId": "kingdom_sand",
+    "title": "Kingdom of Sand",
+    "description": "1200 AD. The Golden Empire has ruled the desert for centuries. But the wells are drying up, and you are the chieftain of the Forgotten Tribe. Unite the clans or die of thirst.",
+    "genre": "strategy",
+    "difficulty": 4,
+    "estimatedTime": "35 min",
+    "attributesConfig": [
+        {
+            "id": "water",
+            "label": "Water Reserves",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 30,
+            "color": "bg-blue-400"
+        },
+        {
+            "id": "warriors",
+            "label": "Warriors",
+            "type": "number",
+            "defaultValue": 200
+        },
+        {
+            "id": "clans",
+            "label": "Clans United",
+            "type": "number",
+            "defaultValue": 1
+        },
+        {
+            "id": "hp",
+            "label": "Chieftain Health",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-red-500"
+        },
+        {
+            "id": "gold",
+            "label": "Treasury",
+            "type": "number",
+            "defaultValue": 50
+        }
+    ],
+    "startNode": "oasis_dry",
+    "nodes": [
+        {
+            "id": "oasis_dry",
+            "text": "The Elder points to the muddy pit. 'The oasis is dead, Chieftain. We have water for three days. The Golden City has plenty, but they guard it with steel.'",
+            "imagePrompt": "Dried up desert oasis, parched earth, tribal elder in robes pointing at mud, sunset over dunes",
+            "choices": [
+                {
+                    "text": "Raids for water immediately",
+                    "next": "raid_caravan",
+                    "effects": {
+                        "warriors": -10,
+                        "water": 20
+                    }
+                },
+                {
+                    "text": "Seek the Iron Clan alliance",
+                    "next": "iron_clan_meeting"
+                }
+            ]
+        },
+        {
+            "id": "raid_caravan",
+            "text": "You ambush an Imperial caravan. Your curved blades make short work of the guards. You capture ten barrels of water... and a noble hostage.",
+            "imagePrompt": "Desert ambush, warriors on camels attacking a caravan, dust kicking up, dynamic action",
+            "choices": [
+                {
+                    "text": "Ransom the noble",
+                    "next": "ransom",
+                    "effects": {
+                        "water": 50,
+                        "gold": 100
+                    }
+                },
+                {
+                    "text": "Execute him (Send a message)",
+                    "next": "execute_noble",
+                    "effects": {
+                        "clans": 1,
+                        "warriors": 50,
+                        "addItem": "Imperial Badge"
+                    }
+                },
+                {
+                    "text": "Search the wreckage",
+                    "next": "search_wreckage",
+                    "effects": {
+                        "addItem": "Desert Potion",
+                        "gold": 20
+                    }
+                }
+            ]
+        },
+        {
+            "id": "search_wreckage",
+            "text": "Amidst the broken wood, you find a healing potion and some gold coins.",
+            "imagePrompt": "Broken caravan wagon in desert sand, glittering gold coins, glass potion bottle",
+            "choices": [
+                {
+                    "text": "Return to Camp",
+                    "next": "iron_clan_meeting"
+                }
+            ]
+        },
+        {
+            "id": "iron_clan_meeting",
+            "text": "The Iron Clan is fierce. Their leader, blood-axe, laughs at you. 'Why should I follow a thirsty dog?'",
+            "imagePrompt": "Tribal chieftain meeting in a large tent, muscular warrior laughing, tension",
+            "choices": [
+                {
+                    "text": "Challenge him to single combat",
+                    "next": "duel",
+                    "effects": {
+                        "hp": -20
+                    }
+                },
+                {
+                    "text": "Offer him the first loot",
+                    "next": "bribe_clan",
+                    "effects": {
+                        "water": -10,
+                        "gold": -50
+                    }
+                },
+                {
+                    "text": "Heal your wounds (Use Potion)",
+                    "next": "iron_clan_meeting",
+                    "requiredItems": [
+                        "Desert Potion"
+                    ],
+                    "effects": {
+                        "hp": 20,
+                        "removeItem": "Desert Potion"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "duel",
+            "text": "Steel clashes. He is strong, but slow. You feint high and slice his leg. He yields. The Iron Clan is yours.",
+            "imagePrompt": "Sword duel in the desert sand, circle of warriors watching, intense action",
+            "choices": [
+                {
+                    "text": "March on the Golden City",
+                    "next": "march_city",
+                    "effects": {
+                        "clans": 2,
+                        "warriors": 500
+                    }
+                }
+            ]
+        },
+        {
+            "id": "march_city",
+            "text": "The Golden City glitters. Its walls are high. But your army covers the horizon like a sandstorm.",
+            "imagePrompt": "Massive desert army approaching a golden walled city, banners waving, epic scale",
+            "isEnding": true,
+            "endingType": "good",
+            "choices": [
+                {
+                    "text": "Begin the Siege",
+                    "next": "start"
+                }
+            ]
+        }
+    ]
+}

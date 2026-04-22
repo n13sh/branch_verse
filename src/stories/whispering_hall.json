@@ -1,0 +1,175 @@
+{
+    "storyId": "whispering_hall",
+    "title": "The Whispering Hall",
+    "description": "You wake up in a mansion that knows your secrets. The walls bleed, and the mirrors show things that shouldn't exist. Maintain your sanity to survive.",
+    "genre": "horror",
+    "difficulty": 4,
+    "estimatedTime": "20 min",
+    "attributesConfig": [
+        {
+            "id": "sanity",
+            "label": "Sanity",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 100,
+            "color": "bg-purple-800"
+        },
+        {
+            "id": "fear",
+            "label": "Fear",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 0,
+            "color": "bg-red-900"
+        }
+    ],
+    "startNode": "waking_up",
+    "nodes": [
+        {
+            "id": "waking_up",
+            "text": "Your head throbs. You are lying on a cold, dusty floor. Lightning flashes through a broken window, illuminating a long, decaying hallway.",
+            "imagePrompt": "Dark abandoned mansion hallway, lightning flash outside, peeling wallpaper, ominous shadows, photorealistic horror",
+            "choices": [
+                {
+                    "text": "Call out 'Hello?'",
+                    "next": "call_out",
+                    "effects": {
+                        "fear": 10
+                    }
+                },
+                {
+                    "text": "Stand up quietly",
+                    "next": "stand_up"
+                }
+            ]
+        },
+        {
+            "id": "call_out",
+            "text": "Your voice cracks. Silence answers... then, a soft scratching sound from behind the wall paper. Something heard you.",
+            "imagePrompt": "Close up of peeling wallpaper with claw marks, dark lighting, cinematic horror",
+            "choices": [
+                {
+                    "text": "Tear open the wallpaper",
+                    "next": "tear_wallpaper",
+                    "effects": {
+                        "sanity": -20,
+                        "fear": 20
+                    }
+                },
+                {
+                    "text": "Back away slowly",
+                    "next": "hallway_choice"
+                }
+            ]
+        },
+        {
+            "id": "stand_up",
+            "text": "You rise to your feet. The floorboards groan. You see a door at the end of the hall and a staircase leading down into darkness.",
+            "imagePrompt": "Creepy staircase leading to basement, fog, single lightbulb flickering",
+            "choices": [
+                {
+                    "text": "Go to the door",
+                    "next": "hallway_door"
+                },
+                {
+                    "text": "Descend the stairs",
+                    "next": "basement_stairs",
+                    "effects": {
+                        "fear": 15
+                    }
+                }
+            ]
+        },
+        {
+            "id": "tear_wallpaper",
+            "text": "You rip the paper. Behind it isn't wood, but warm, pulsing flesh. An eye opens in the wall and stares directly at you.",
+            "imagePrompt": "Human eye embedded in rotting wall, organic horror texture, visceral, disturbing",
+            "isEnding": true,
+            "endingType": "bad"
+        },
+        {
+            "id": "hallway_choice",
+            "text": "You retreat to the center of the hall. The scratching stops. You are safe, for a moment.",
+            "imagePrompt": "Empty Victorian hallway, dust motes, moonlight, eerie calm",
+            "choices": [
+                {
+                    "text": "Go to the door",
+                    "next": "hallway_door"
+                },
+                {
+                    "text": "Descend the stairs",
+                    "next": "basement_stairs"
+                }
+            ]
+        },
+        {
+            "id": "hallway_door",
+            "text": "The door is locked, but the keyhole glows with a faint, unnatural violet light.",
+            "imagePrompt": "Antique door with glowing purple keyhole, magical realism, dark fantasy horror",
+            "choices": [
+                {
+                    "text": "Peek through the keyhole",
+                    "next": "peek_keyhole",
+                    "effects": {
+                        "sanity": -10
+                    }
+                },
+                {
+                    "text": "Kick it open",
+                    "next": "kick_door",
+                    "effects": {
+                        "fear": 5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "peek_keyhole",
+            "text": "You see... yourself. Standing in this very hallway, but your eyes are missing. The 'other' you turns and smiles.",
+            "imagePrompt": "Doppelganger in hallway without eyes, smiling, scary atmosphere",
+            "isEnding": true,
+            "endingType": "death"
+        },
+        {
+            "id": "kick_door",
+            "text": "The wood splinters. You stumble into a library. It is warm here. safe. You survived the hall.",
+            "imagePrompt": "Cozy gothic library, fireplace, books, leather chair, safe haven",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "basement_stairs",
+            "text": "You walk down. It gets colder. A whisper brushes your ear: 'Don't look back.'",
+            "imagePrompt": "Spiral staircase going down, infinite depth, darkness, horror atmosphere",
+            "choices": [
+                {
+                    "text": "Look back",
+                    "next": "look_back",
+                    "effects": {
+                        "sanity": -100
+                    }
+                },
+                {
+                    "text": "Keep walking",
+                    "next": "keep_walking"
+                }
+            ]
+        },
+        {
+            "id": "look_back",
+            "text": "You turn. There is nothing there but a void that swallows your mind whole.",
+            "imagePrompt": "Abstract void, swirling darkness, psychological horror visualization",
+            "isEnding": true,
+            "endingType": "death"
+        },
+        {
+            "id": "keep_walking",
+            "text": "You reach the bottom. You find a service exit. You push it open and the cool night air hits your face. You are free.",
+            "imagePrompt": "Moonlit garden outside mansion, gates open, freedom",
+            "isEnding": true,
+            "endingType": "good"
+        }
+    ]
+}

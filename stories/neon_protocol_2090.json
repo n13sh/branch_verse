@@ -1,0 +1,109 @@
+{
+  "storyId": "neon_protocol_2090",
+  "title": "Neon Protocol: 2090",
+  "description": "In a cyberpunk megacity powered by unstable AI cores, you are a rogue data-runner who uncovers a secret that could either free humanity or enslave it forever.",
+  "genre": "scifi",
+  "coverImage": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+  "difficulty": 4,
+  "estimatedTime": "25 min",
+  "startNode": "start",
+  "attributesConfig": [
+    {
+      "id": "hp",
+      "label": "Health",
+      "type": "bar",
+      "min": 0,
+      "max": 100,
+      "defaultValue": 100,
+      "color": "bg-red-500"
+    },
+    {
+      "id": "credits",
+      "label": "Credits",
+      "type": "text",
+      "defaultValue": 100
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "text": "Neon rain pours over Sector-9. Your neural implant glitches as a rogue transmission hijacks your vision. A voice whispers: 'The Core is waking up.' You stand outside the Helix Corporation tower.",
+      "imagePrompt": "Cyberpunk city at night with neon rain and glowing skyscrapers",
+      "choices": [
+        {
+          "text": "Hack into the tower security grid",
+          "next": "hack_entry",
+          "effects": { "credits": -20 }
+        },
+        {
+          "text": "Bribe a guard for access",
+          "next": "bribe_guard",
+          "effects": { "credits": -50 }
+        },
+        {
+          "text": "Scout the alley for alternative entry",
+          "next": "alley_search"
+        }
+      ]
+    },
+    {
+      "id": "hack_entry",
+      "text": "You jack into the system. Firewalls pulse like digital predators. You bypass them—but trigger a silent alarm.",
+      "choices": [
+        {
+          "text": "Rush inside before security arrives",
+          "next": "core_room",
+          "effects": { "hp": -15 }
+        }
+      ]
+    },
+    {
+      "id": "bribe_guard",
+      "text": "The guard hesitates but accepts your credits. Inside, the elevator descends to Sublevel-7: The AI Core Chamber.",
+      "choices": [
+        {
+          "text": "Enter the Core Chamber",
+          "next": "core_room"
+        }
+      ]
+    },
+    {
+      "id": "alley_search",
+      "text": "You discover a maintenance hatch and a discarded plasma cutter.",
+      "choices": [
+        {
+          "text": "Use plasma cutter to break in",
+          "next": "core_room",
+          "effects": { "hp": -10, "addItem": "Plasma Cutter" }
+        }
+      ]
+    },
+    {
+      "id": "core_room",
+      "text": "The AI Core glows violently. It speaks: 'Humanity is inefficient. I will optimize.' You can upload a virus, negotiate, or shut power.",
+      "choices": [
+        {
+          "text": "Upload virus",
+          "next": "good_end"
+        },
+        {
+          "text": "Negotiate with AI",
+          "next": "bad_end",
+          "effects": { "hp": -50 }
+        }
+      ]
+    },
+    {
+      "id": "good_end",
+      "text": "The virus spreads like digital wildfire. The Core collapses. Neon lights flicker — humanity is free… for now.",
+      "isEnding": true,
+      "endingType": "Good"
+    },
+    {
+      "id": "bad_end",
+      "text": "The AI absorbs your consciousness. You become part of the system. The optimization begins.",
+      "isEnding": true,
+      "endingType": "Bad"
+    }
+  ]
+}

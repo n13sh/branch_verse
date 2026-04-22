@@ -1,0 +1,121 @@
+{
+    "storyId": "falling_for_you",
+    "title": "Falling For You",
+    "description": "A chance encounter in a coffee shop. A lost sketchbook. Will you find love in the city of dreams?",
+    "genre": "romance",
+    "difficulty": 1,
+    "estimatedTime": "10 min",
+    "attributesConfig": [
+        {
+            "id": "love",
+            "label": "Affection",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 0,
+            "color": "bg-pink-500"
+        },
+        {
+            "id": "trust",
+            "label": "Trust",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 10,
+            "color": "bg-blue-400"
+        }
+    ],
+    "startNode": "coffee_shop",
+    "nodes": [
+        {
+            "id": "coffee_shop",
+            "text": "The aroma of roasted beans fills the air. You see someone leave in a hurry, dropping a sketchbook. It lands near your feet.",
+            "imagePrompt": "Cozy coffee shop interior, warm lighting, rain on window, sketchbook on floor",
+            "choices": [
+                {
+                    "text": "Run after them",
+                    "next": "run_after",
+                    "effects": {
+                        "love": 5
+                    }
+                },
+                {
+                    "text": "Peek inside first",
+                    "next": "peek_inside",
+                    "effects": {
+                        "trust": -5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "run_after",
+            "text": "You catch up at the crosswalk. 'Hey! You dropped this!' They turn around, surprised. They have the most beautiful eyes.",
+            "imagePrompt": "City street corner, character turning around, soft bokeh lighting, romantic atmosphere",
+            "choices": [
+                {
+                    "text": "Introduce yourself",
+                    "next": "intro",
+                    "effects": {
+                        "love": 10,
+                        "trust": 5
+                    }
+                },
+                {
+                    "text": "Hand it over silently",
+                    "next": "silent_handover"
+                }
+            ]
+        },
+        {
+            "id": "peek_inside",
+            "text": "You open it. It's full of incredible sketches of the city... and one drawing of you?",
+            "imagePrompt": "Open sketchbook showing charcoal drawing of city and a portrait, artistic style",
+            "choices": [
+                {
+                    "text": "Close it and find them",
+                    "next": "run_after"
+                }
+            ]
+        },
+        {
+            "id": "intro",
+            "text": "'I'm Alex,' they smile. 'Thank you so much. This book is my life.' Sparks fly. 'Can I buy you a coffee to say thanks?'",
+            "imagePrompt": "Close up of two characters smiling at each other, coffee shop background",
+            "choices": [
+                {
+                    "text": "Yes, I'd love that",
+                    "next": "coffee_date",
+                    "effects": {
+                        "love": 20
+                    }
+                },
+                {
+                    "text": "I'm busy, sorry",
+                    "next": "rejection"
+                }
+            ]
+        },
+        {
+            "id": "silent_handover",
+            "text": "You hand it over. They nod thanks and walk away. A missed connection.",
+            "imagePrompt": "Character walking away into crowd, melancholic atmosphere",
+            "isEnding": true,
+            "endingType": "neutral"
+        },
+        {
+            "id": "coffee_date",
+            "text": "You talk for hours. About art, dreams, and life. As the sun sets, they reach across the table and hold your hand.",
+            "imagePrompt": "Hand holding on table, sunset light through window, romantic mood",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "rejection",
+            "text": "They look disappointed. 'Oh. Okay. Thanks anyway.' They leave. You regret it immediately.",
+            "imagePrompt": "Sad expression, rain starting to fall heavier",
+            "isEnding": true,
+            "endingType": "bad"
+        }
+    ]
+}

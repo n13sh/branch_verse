@@ -1,0 +1,194 @@
+{
+    "storyId": "shadows_neon",
+    "title": "Shadows of Neon",
+    "description": "A dead android in a dumpster. A missing memory chip. In a city where rain washes away everything but the sins, you're the only one looking for the truth.",
+    "genre": "noir",
+    "difficulty": 2,
+    "estimatedTime": "25 min",
+    "attributesConfig": [
+        {
+            "id": "clues",
+            "label": "Clues",
+            "type": "number",
+            "defaultValue": 0,
+            "color": "bg-yellow-600"
+        },
+        {
+            "id": "suspicion",
+            "label": "Suspicion",
+            "type": "bar",
+            "min": 0,
+            "max": 100,
+            "defaultValue": 0,
+            "color": "bg-zinc-600"
+        }
+    ],
+    "startNode": "crime_scene",
+    "nodes": [
+        {
+            "id": "crime_scene",
+            "text": "The alley smells of ozone and cheap ramen. The android's chassis is shattered. Rain slicks the pavement. A typical Tuesday night.",
+            "imagePrompt": "Tech-noir alleyway, rain, dead android body, neon sign reflection, detective POV, moody",
+            "choices": [
+                {
+                    "text": "Examine the body",
+                    "next": "examine_body"
+                },
+                {
+                    "text": "Scan the area",
+                    "next": "scan_area"
+                }
+            ]
+        },
+        {
+            "id": "examine_body",
+            "text": "Serial number filed off. Classic. But wait... there's something jammed in the logic port. A data shard.",
+            "imagePrompt": "Close up of robotic hand holding a glowing data shard, rain drops, detailed texture",
+            "choices": [
+                {
+                    "text": "Take the shard",
+                    "next": "take_shard",
+                    "effects": {
+                        "clues": 1,
+                        "addItem": "Encrypted Shard"
+                    }
+                },
+                {
+                    "text": "Leave it for forensics",
+                    "next": "leave_shard",
+                    "effects": {
+                        "suspicion": 10
+                    }
+                }
+            ]
+        },
+        {
+            "id": "scan_area",
+            "text": "Your optics cycle through spectrums. Thermal shows footprints leading to the fire escape. Someone was watching.",
+            "imagePrompt": "Thermal vision overlay of alleyway, glowing footsteps, cyberpunk city background",
+            "choices": [
+                {
+                    "text": "Climb the fire escape",
+                    "next": "climb_escape",
+                    "effects": {
+                        "clues": 1
+                    }
+                },
+                {
+                    "text": "Call it in",
+                    "next": "call_in"
+                }
+            ]
+        },
+        {
+            "id": "take_shard",
+            "text": "You pocket the shard. It feels warm. Dangerous. A patrol drone hovers overhead. 'Identify,' it drones.",
+            "imagePrompt": "Police drone spotlight shining down, lens flare, rain",
+            "choices": [
+                {
+                    "text": "Flash badge",
+                    "next": "flash_badge"
+                },
+                {
+                    "text": "Run",
+                    "next": "run_away",
+                    "effects": {
+                        "suspicion": 50
+                    }
+                }
+            ]
+        },
+        {
+            "id": "flash_badge",
+            "text": "The drone scans your ID. 'Detective confirmed. Proceed.' It flies off. That was close.",
+            "imagePrompt": "Holographic badge display, blue light, relieved atmosphere",
+            "choices": [
+                {
+                    "text": "Return to office to decode shard",
+                    "next": "office_decode",
+                    "requiredItems": [
+                        "Encrypted Shard"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "office_decode",
+            "text": "Your office is a mess of papers and empty bottles. You slot the shard into your deck. The encryption is military grade.",
+            "imagePrompt": "Messy detective office, holographic computer screen, decoding progress bar, cigarettes smoke",
+            "choices": [
+                {
+                    "text": "Brute force it",
+                    "next": "brute_force",
+                    "effects": {
+                        "suspicion": 20
+                    }
+                },
+                {
+                    "text": "Call a favor from 'Spider'",
+                    "next": "call_spider",
+                    "effects": {
+                        "clues": 1
+                    }
+                }
+            ]
+        },
+        {
+            "id": "call_spider",
+            "text": "Spider decrypts it in seconds. 'Big trouble, detective. This droid belonged to the Mayor.'",
+            "imagePrompt": "Video call on screen, hacker character 'Spider' with multiple eyes/implants",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "brute_force",
+            "text": "You trip a failsafe. The shard fries your deck... and sends your location to CorpSec. They'll be here in 5 minutes.",
+            "imagePrompt": "Computer screen displaying 'ALERT' in red, sparks flying, urgent atmosphere",
+            "isEnding": true,
+            "endingType": "bad"
+        },
+        {
+            "id": "leave_shard",
+            "text": "You leave it. Forensics sweeps the scene. The case goes cold. You're just a cog in the machine.",
+            "imagePrompt": "Detective walking away in rain, depressing city skyline",
+            "isEnding": true,
+            "endingType": "neutral"
+        },
+        {
+            "id": "climb_escape",
+            "text": "You reach the roof. A sniper was here. You find a shell casing. High caliber.",
+            "imagePrompt": "Rooftop view of city, sniper rifle shell casing on ground, rain puddles",
+            "choices": [
+                {
+                    "text": "Bag evidence",
+                    "next": "bag_evidence",
+                    "effects": {
+                        "clues": 1,
+                        "addItem": "Shell Casing"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "bag_evidence",
+            "text": "Got it. This is turning into a conspiracy. You need a drink.",
+            "imagePrompt": "Hand holding evidence bag with shell casing, blurry city lights",
+            "isEnding": true,
+            "endingType": "good"
+        },
+        {
+            "id": "run_away",
+            "text": "You run. The drone opens fire. You didn't make it to the corner.",
+            "imagePrompt": "Motion blur of running, muzzle flash from drone, game over screen style",
+            "isEnding": true,
+            "endingType": "death"
+        },
+        {
+            "id": "call_in",
+            "text": "Dispatch acknowledges. 'Stay put.' You wait in the rain for hours. Nothing happens. Case closed.",
+            "imagePrompt": "Lonely figure waiting under streetlamp, rain, fading to black",
+            "isEnding": true,
+            "endingType": "neutral"
+        }
+    ]
+}
